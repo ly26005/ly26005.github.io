@@ -35,3 +35,9 @@
   font-size: 11px;
   opacity: 0.75;
 }
+
+.category-empty {
+  color: var(--secondary);
+  font-size: 14px;
+  padding: 24px 0;
+}

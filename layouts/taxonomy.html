@@ -1,0 +1,50 @@
+{{- define "main" }}
+
+{{- if .Title }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if .Description }}
+    <div class="post-description">
+        {{ .Description }}
+    </div>
+    {{- end }}
+</header>
+{{- end }}
+
+<ul class="terms-tags">
+    {{- $type := .Type }}
+    {{- if and (eq .Data.Plural "categories") site.Params.featuredCategories }}
+        {{- $seen := dict }}
+        {{- range site.Params.featuredCategories }}
+            {{- with site.GetPage (printf "/categories/%s" (. | lower)) }}
+                {{- $seen = merge $seen (dict .RelPermalink true) }}
+                <li>
+                    <a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ len .Pages }}</sup></strong></sup> </a>
+                </li>
+            {{- end }}
+        {{- end }}
+        {{- range $key, $value := .Data.Terms.Alphabetical }}
+            {{- $name := .Name }}
+            {{- $count := .Count }}
+            {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+                {{- if not (index $seen .RelPermalink) }}
+                <li>
+                    <a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
+                </li>
+                {{- end }}
+            {{- end }}
+        {{- end }}
+    {{- else }}
+        {{- range $key, $value := .Data.Terms.Alphabetical }}
+            {{- $name := .Name }}
+            {{- $count := .Count }}
+            {{- with site.GetPage (printf "/%s/%s" $type $name) }}
+                <li>
+                    <a href="{{ .Permalink }}">{{ .LinkTitle }} <sup><strong><sup>{{ $count }}</sup></strong></sup> </a>
+                </li>
+            {{- end }}
+        {{- end }}
+    {{- end }}
+</ul>
+
+{{- end }}{{- /* end main */ -}}

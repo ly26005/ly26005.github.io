@@ -1,6 +1,6 @@
 baseURL: "https://ly26005.github.io/"
 locale: "zh-cn"
-title: "Wings"
+title: "Wings Blog"
 theme: ["PaperMod"]
 
 hasCJKLanguage: true
@@ -58,7 +58,7 @@ menu:
 params:
   env: production
   author: "ly26005"
-  description: "Wings — 记录通信、芯片、生活与文学的思考与笔记。"
+  description: "Wings Blog — 记录通信、芯片、AI、历史、生活与文学的思考与笔记。"
   defaultTheme: auto
   disableThemeToggle: false
   ShowReadingTime: true
@@ -69,10 +69,17 @@ params:
   ShowToc: true
   TocOpen: false
   math: true
+  featuredCategories:
+    - 通信
+    - 芯片
+    - AI
+    - 历史
+    - 生活
+    - 文学
 
   homeInfoParams:
-    Title: "Wings"
-    Content: "记录关于通信、芯片、生活与文学的思考与笔记。"
+    Title: "Wings Blog"
+    Content: "记录关于通信、芯片、AI、历史、生活与文学的思考与笔记。"
 
   socialIcons:
     - name: github

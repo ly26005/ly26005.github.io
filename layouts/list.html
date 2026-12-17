@@ -96,6 +96,10 @@
 </article>
 {{- end }}
 
+{{- if and (eq .Data.Singular "category") (eq (len $paginator.Pages) 0) }}
+<p class="category-empty">该分类下暂时还没有文章。</p>
+{{- end }}
+
 {{- if gt $paginator.TotalPages 1 }}
 <footer class="page-footer">
   <nav class="pagination">
