@@ -428,6 +428,12 @@ pre.mermaid svg {
   border-radius: var(--radius);
 }
 
+.post-content img[src$=".svg"] {
+  background: #FAF9F5;
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+
 #wings-lightbox {
   position: fixed;
   inset: 0;

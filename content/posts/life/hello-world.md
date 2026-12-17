@@ -54,11 +54,17 @@ flowchart LR
     D --> E["解调译码"]
 ```
 
-### 4. 带图注插图与灯箱放大
+### 4. Excalidraw 手绘架构图（SVG 矢量）
 
-{{< figure src="/images/wings-illustration.jpg" align="center" caption="图 1：Wings Blog 暖纸极简插画（点击图片可放大预览）" >}}
+Excalidraw 画完后导出为 `.svg` 放进 `static/images/`（或单篇文章目录），网页端即可无损高清渲染，并支持点击灯箱放大：
 
-### 5. 本地视频与音频
+{{< figure src="/images/wings-pipeline.excalidraw.svg" align="center" caption="图 1：Wings Blog 发布流程（Excalidraw 导出 SVG，点击可放大预览）" >}}
+
+### 5. 带图注插图与灯箱放大
+
+{{< figure src="/images/wings-illustration.jpg" align="center" caption="图 2：Wings Blog 暖纸极简插画（点击图片可放大预览）" >}}
+
+### 6. 本地视频与音频
 
 调制信号包络波形演示视频（存放于 `static/videos/`）：
 
@@ -68,7 +74,7 @@ flowchart LR
 
 {{< audio src="/audio/chime-demo.m4a" >}}
 
-### 6. 引用块与 Callout 提示框
+### 7. 引用块与 Callout 提示框
 
 普通引用块（文学摘录 / 历史原文）：
 
@@ -82,7 +88,7 @@ flowchart LR
 > [!NOTE] 图片与媒体存放规范
 > 本地图片放到 `static/images/`，视频放到 `static/videos/`，音频放到 `static/audio/`，正文直接以 `/images/...`、`/videos/...` 引用。
 
-### 7. 折叠面板
+### 8. 折叠面板
 
 {{< collapse summary="点击展开：香农极限与带宽效率简记" >}}
 当频谱效率 $\eta = C / B \to 0$ 时，实现可靠通信所需的最小每比特信噪比为著名的香农极限：
@@ -92,7 +98,7 @@ $$
 $$
 {{< /collapse >}}
 
-### 8. 表格与待办清单
+### 9. 表格与待办清单
 
 | 分类 | 核心关注点 | 常见内容形式 |
 | :--- | :--- | :--- |
