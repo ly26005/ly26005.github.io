@@ -15,10 +15,6 @@
   --accent: #D97757;
   --radius: 10px;
   --main-width: 740px;
-
-  --font-serif: "Newsreader", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root[data-theme="dark"] {
@@ -41,18 +37,12 @@
 }
 
 body {
-  font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.75;
   color: var(--content);
   background: var(--theme);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-code,
-pre {
-  font-family: var(--font-mono);
 }
 
 .logo a,
@@ -64,10 +54,8 @@ pre {
 .md-content h2,
 .md-content h3,
 .archive-year-header {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-optical-sizing: auto;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 /* Header & navigation */
@@ -78,8 +66,8 @@ pre {
 
 .logo a {
   font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .menu a {
