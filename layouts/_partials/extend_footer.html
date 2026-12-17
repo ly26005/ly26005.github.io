@@ -1,0 +1,110 @@
+{{- /* Footer custom content area start */ -}}
+<script>
+  (function () {
+    // 1. Mermaid diagram rendering with light/dark theme sync
+    const mermaidNodes = Array.from(document.querySelectorAll("pre.mermaid"));
+    if (mermaidNodes.length > 0) {
+      mermaidNodes.forEach((el) => {
+        if (!el.dataset.mermaidSrc) {
+          el.dataset.mermaidSrc = el.textContent;
+        }
+      });
+
+      const getMermaidConfig = (isDark) => ({
+        startOnLoad: false,
+        theme: "base",
+        themeVariables: isDark
+          ? {
+              background: "#191918",
+              primaryColor: "#242320",
+              primaryTextColor: "#F2F0E9",
+              primaryBorderColor: "#42403B",
+              lineColor: "#E08A6C",
+              secondaryColor: "#2C2A26",
+              tertiaryColor: "#1E1D1B",
+              fontFamily: "inherit"
+            }
+          : {
+              background: "#FAF9F5",
+              primaryColor: "#F0EEE6",
+              primaryTextColor: "#141413",
+              primaryBorderColor: "#D8D4C9",
+              lineColor: "#D97757",
+              secondaryColor: "#FAF9F5",
+              tertiaryColor: "#F4F1E8",
+              fontFamily: "inherit"
+            }
+      });
+
+      import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")
+        .then(async ({ default: mermaid }) => {
+          const renderAll = async () => {
+            const isDark = document.documentElement.dataset.theme === "dark";
+            mermaid.initialize(getMermaidConfig(isDark));
+            mermaidNodes.forEach((el) => {
+              el.removeAttribute("data-processed");
+              el.textContent = el.dataset.mermaidSrc;
+            });
+            await mermaid.run({ nodes: mermaidNodes });
+          };
+
+          await renderAll();
+
+          const observer = new MutationObserver((mutations) => {
+            if (mutations.some((m) => m.attributeName === "data-theme")) {
+              renderAll();
+            }
+          });
+          observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+        })
+        .catch(() => {});
+    }
+
+    // 2. Lightweight image lightbox for article images
+    const contentImgs = Array.from(document.querySelectorAll(".post-content img")).filter(
+      (img) => !img.closest("a")
+    );
+    if (contentImgs.length > 0) {
+      const overlay = document.createElement("div");
+      overlay.id = "wings-lightbox";
+      overlay.setAttribute("role", "dialog");
+      overlay.setAttribute("aria-modal", "true");
+      overlay.setAttribute("aria-label", "图片放大预览");
+      overlay.innerHTML =
+        '<button type="button" class="lightbox-close" aria-label="关闭预览">&times;</button>' +
+        '<div class="lightbox-inner"><img alt="" /><p class="lightbox-caption"></p></div>';
+      document.body.appendChild(overlay);
+
+      const modalImg = overlay.querySelector("img");
+      const modalCaption = overlay.querySelector(".lightbox-caption");
+      const closeBtn = overlay.querySelector(".lightbox-close");
+
+      const close = () => {
+        overlay.classList.remove("open");
+        document.body.style.overflow = "";
+      };
+
+      contentImgs.forEach((img) => {
+        img.addEventListener("click", () => {
+          modalImg.src = img.currentSrc || img.src;
+          modalImg.alt = img.alt || "";
+          const figCaption = img.closest("figure")?.querySelector("figcaption p")?.textContent?.trim();
+          const captionText = figCaption || img.alt || "";
+          modalCaption.textContent = captionText;
+          modalCaption.style.display = captionText ? "block" : "none";
+          overlay.classList.add("open");
+          document.body.style.overflow = "hidden";
+        });
+      });
+
+      closeBtn.addEventListener("click", close);
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && overlay.classList.contains("open")) close();
+      });
+    }
+  })();
+</script>
+{{- /* Footer custom content area end */ -}}

@@ -1,0 +1,47 @@
+{{- /* Comments area start */ -}}
+{{- with site.Params.giscus }}
+<section class="giscus-wrapper" aria-label="评论区">
+  <div class="giscus"></div>
+  <script>
+    (function () {
+      const container = document.querySelector(".giscus-wrapper");
+      if (!container) return;
+
+      const getTheme = () =>
+        document.documentElement.dataset.theme === "dark" ? "dark_dimmed" : "light";
+
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.async = true;
+      script.crossOrigin = "anonymous";
+      script.setAttribute("data-repo", {{ .repo | jsonify }});
+      script.setAttribute("data-repo-id", {{ .repoId | jsonify }});
+      script.setAttribute("data-category", {{ .category | jsonify }});
+      script.setAttribute("data-category-id", {{ .categoryId | jsonify }});
+      script.setAttribute("data-mapping", {{ .mapping | default "pathname" | jsonify }});
+      script.setAttribute("data-strict", "0");
+      script.setAttribute("data-reactions-enabled", {{ .reactionsEnabled | default "1" | jsonify }});
+      script.setAttribute("data-emit-metadata", {{ .emitMetadata | default "0" | jsonify }});
+      script.setAttribute("data-input-position", {{ .inputPosition | default "top" | jsonify }});
+      script.setAttribute("data-theme", getTheme());
+      script.setAttribute("data-lang", {{ .lang | default "zh-CN" | jsonify }});
+      script.setAttribute("data-loading", "lazy");
+      container.appendChild(script);
+
+      const observer = new MutationObserver((mutations) => {
+        if (mutations.some((m) => m.attributeName === "data-theme")) {
+          const iframe = document.querySelector("iframe.giscus-frame");
+          if (iframe && iframe.contentWindow) {
+            iframe.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: getTheme() } } },
+              "https://giscus.app"
+            );
+          }
+        }
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    })();
+  </script>
+</section>
+{{- end }}
+{{- /* Comments area end */ -}}

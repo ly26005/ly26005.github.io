@@ -296,6 +296,210 @@ details.toc,
   margin-top: 40px;
 }
 
+/* Callouts (> [!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]) */
+.md-content blockquote.callout {
+  margin: 1.4rem 0;
+  padding: 0.9rem 1.2rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-inline-start: 3.5px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--content);
+}
+
+.callout .callout-title {
+  margin: 0 0 0.4rem 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--accent);
+}
+
+.callout .callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+.md-content blockquote.callout-note {
+  border-inline-start-color: #6B6963;
+}
+.callout-note .callout-title {
+  color: var(--primary);
+}
+
+.md-content blockquote.callout-tip {
+  border-inline-start-color: #4D7C5B;
+}
+.callout-tip .callout-title {
+  color: #4D7C5B;
+}
+:root[data-theme="dark"] .callout-tip .callout-title {
+  color: #7DB88E;
+}
+
+.md-content blockquote.callout-important {
+  border-inline-start-color: var(--accent);
+}
+.callout-important .callout-title {
+  color: var(--accent);
+}
+
+.md-content blockquote.callout-warning {
+  border-inline-start-color: #B47B2B;
+}
+.callout-warning .callout-title {
+  color: #B47B2B;
+}
+:root[data-theme="dark"] .callout-warning .callout-title {
+  color: #E0A854;
+}
+
+.md-content blockquote.callout-caution {
+  border-inline-start-color: #B84A39;
+}
+.callout-caution .callout-title {
+  color: #B84A39;
+}
+:root[data-theme="dark"] .callout-caution .callout-title {
+  color: #E07A68;
+}
+
+/* Mermaid diagrams */
+pre.mermaid {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
+  margin: 1.5rem 0;
+  text-align: center;
+  overflow-x: auto;
+}
+
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Media (video, audio, collapse, footnotes, lightbox) */
+.post-content video {
+  display: block;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  margin: 1rem 0;
+}
+
+.post-content audio {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+  border-radius: var(--radius);
+}
+
+.post-content details:not(.toc) {
+  margin: 1.2rem 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.post-content details:not(.toc) summary {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.post-content details:not(.toc)[open] summary {
+  margin-bottom: 0.6rem;
+}
+
+.post-content .footnotes {
+  margin-top: 2.5rem;
+  font-size: 14px;
+  color: var(--secondary);
+}
+
+.post-content .footnotes hr {
+  margin-bottom: 1rem;
+}
+
+.post-content img {
+  cursor: zoom-in;
+  border-radius: var(--radius);
+}
+
+#wings-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(20, 20, 19, 0.86);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+#wings-lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+#wings-lightbox .lightbox-inner {
+  max-width: min(92vw, 1100px);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#wings-lightbox img {
+  max-width: 100%;
+  max-height: 82vh;
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+#wings-lightbox .lightbox-caption {
+  color: #FAF9F5;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+#wings-lightbox .lightbox-close {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(250, 249, 245, 0.14);
+  color: #FAF9F5;
+  font-size: 24px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#wings-lightbox .lightbox-close:hover {
+  background: rgba(250, 249, 245, 0.26);
+}
+
+/* Giscus comments */
+.giscus-wrapper {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
 @media (max-width: 640px) {
   .first-entry .entry-header h1 {
     font-size: 34px;

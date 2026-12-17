@@ -69,6 +69,17 @@ params:
   ShowToc: true
   TocOpen: false
   math: true
+  comments: true
+  giscus:
+    repo: "ly26005/ly26005.github.io"
+    repoId: "R_kgDOWWnErw"
+    category: "General"
+    categoryId: "DIC_kwDOWWnEr84DNrq1"
+    mapping: "pathname"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "top"
+    lang: "zh-CN"
   featuredCategories:
     - 通信
     - 芯片
