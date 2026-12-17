@@ -1,0 +1,37 @@
+.category-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 var(--gap) 0;
+}
+
+.category-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--secondary);
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.category-pill:hover {
+  color: var(--primary);
+  border-color: var(--tertiary);
+}
+
+.category-pill.active {
+  color: var(--theme);
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 500;
+}
+
+.category-count {
+  font-size: 11px;
+  opacity: 0.75;
+}

@@ -1,0 +1,16 @@
+{{- $posts := where site.RegularPages "Section" "in" site.MainSections -}}
+{{- $currentURL := .RelPermalink -}}
+{{- $isAllActive := or .IsHome (and (eq .Kind "section") (eq .Section "posts")) -}}
+{{- if gt (len $posts) 0 -}}
+<nav class="category-filter" aria-label="文章分类">
+  <a class="category-pill{{ if $isAllActive }} active{{ end }}" href="{{ "/" | relLangURL }}">
+    全部 <span class="category-count">{{ len $posts }}</span>
+  </a>
+  {{- range site.Taxonomies.categories.Alphabetical }}
+  {{- $isActive := eq $currentURL .Page.RelPermalink -}}
+  <a class="category-pill{{ if $isActive }} active{{ end }}" href="{{ .Page.RelPermalink }}">
+    {{ .Page.Title }} <span class="category-count">{{ .Count }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end -}}
