@@ -5,6 +5,7 @@ draft: false
 categories: ["生活"]
 tags: ["随笔", "建站"]
 summary: "Wings Blog 的第一篇文章，记录建站初衷、六个写作方向，以及全站排版与多媒体能力演示。"
+aliases: ["/posts/hello-world/"]
 ---
 
 ## 为什么叫 Wings Blog
@@ -37,7 +38,7 @@ $$
 ### 2. 代码块与一键复制
 
 ```bash
-hugo new content/posts/my-next-post.md
+hugo new content/posts/ai/my-next-post.md
 hugo server -D
 ```
 
