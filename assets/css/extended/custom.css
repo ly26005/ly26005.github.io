@@ -1,20 +1,151 @@
+/* ==========================================================================
+   Anthropic-inspired Warm Editorial Theme for Wings Blog
+   ========================================================================== */
+
+:root {
+  --theme: #FAF9F5;
+  --entry: #FAF9F5;
+  --primary: #141413;
+  --content: #2B2A27;
+  --secondary: #6B6963;
+  --tertiary: #D8D4C9;
+  --border: #E6E3DA;
+  --code-bg: #F0EEE6;
+  --code-block-bg: #1E1D1B;
+  --accent: #D97757;
+  --radius: 10px;
+  --main-width: 740px;
+
+  --font-serif: "Newsreader", "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --theme: #191918;
+  --entry: #242320;
+  --primary: #F2F0E9;
+  --content: #D8D5CC;
+  --secondary: #9A978E;
+  --tertiary: #42403B;
+  --border: #33312C;
+  --code-bg: #242320;
+  --code-block-bg: #121211;
+  --accent: #E08A6C;
+}
+
+/* Global canvas & base typography */
+.list,
+[data-theme="dark"] .list {
+  background: var(--theme);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--content);
+  background: var(--theme);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code,
+pre {
+  font-family: var(--font-mono);
+}
+
+.logo a,
+.first-entry .entry-header h1,
+.page-header h1,
+.post-title,
+.entry-header h2,
+.md-content h1,
+.md-content h2,
+.md-content h3,
+.archive-year-header {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+/* Header & navigation */
+.header {
+  background: var(--theme);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo a {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.menu a {
+  font-size: 14.5px;
+  color: var(--secondary);
+  transition: color 0.15s ease;
+}
+
+.menu a:hover {
+  color: var(--accent);
+}
+
+.menu .active {
+  color: var(--primary);
+  text-decoration-color: var(--accent);
+  text-underline-offset: 0.35rem;
+}
+
+/* Homepage Hero */
+.first-entry.home-info {
+  min-height: auto;
+  margin: 12px 0 24px 0;
+  padding: 32px 0 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.first-entry .entry-header h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.first-entry .entry-content {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--secondary);
+  margin: 14px 0 18px;
+}
+
+.social-icons a {
+  color: var(--secondary);
+  transition: color 0.15s ease;
+}
+
+.social-icons a:hover {
+  color: var(--accent);
+}
+
+/* Category Filter Pills */
 .category-filter {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0 0 var(--gap) 0;
+  margin: 0 0 8px 0;
 }
 
 .category-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   font-size: 13px;
   line-height: 1.4;
   color: var(--secondary);
-  background: var(--entry);
-  border: 1px solid var(--border);
+  background: var(--code-bg);
+  border: 1px solid transparent;
   border-radius: 999px;
   transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
 }
@@ -38,6 +169,151 @@
 
 .category-empty {
   color: var(--secondary);
+  font-size: 15px;
+  padding: 32px 0;
+}
+
+/* Style A: Editorial Divider Post List */
+.post-entry {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+  padding: 26px 0;
+  margin-bottom: 0;
+  transition: none;
+}
+
+.post-entry:hover,
+.post-entry:focus-within {
+  transform: none;
+  border-color: var(--border);
+}
+
+.entry-header h2 {
+  font-size: 25px;
+  line-height: 1.35;
+  transition: color 0.18s ease;
+}
+
+.post-entry:hover .entry-header h2,
+.post-entry:focus-within .entry-header h2 {
+  color: var(--accent);
+}
+
+.entry-content {
+  margin: 10px 0 12px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+
+.entry-footer {
+  font-size: 13px;
+  color: var(--secondary);
+}
+
+/* Article reading page */
+.post-title {
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+.post-content {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--content);
+}
+
+.md-content a:not(.anchor) {
+  color: var(--primary);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25rem;
+  transition: color 0.15s ease;
+}
+
+.md-content a:not(.anchor):hover {
+  color: var(--accent);
+}
+
+.md-content blockquote {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.25rem;
+  background: var(--code-bg);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--secondary);
+}
+
+.md-content hr {
+  height: 1px;
+  background: var(--border);
+}
+
+details.toc,
+[data-theme="dark"] details.toc {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Taxonomy terms & tags */
+.terms-tags a {
+  padding: 6px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--primary);
   font-size: 14px;
-  padding: 24px 0;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.terms-tags a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: none;
+}
+
+/* Search page */
+.searchbox input {
+  padding: 10px 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  font-weight: 400;
+}
+
+.searchbox input:focus {
+  border-color: var(--accent);
+}
+
+.searchResults li {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  padding: 14px 4px;
+}
+
+.searchResults li:hover,
+.searchResults li:focus-within {
+  transform: none;
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+
+@media (max-width: 640px) {
+  .first-entry .entry-header h1 {
+    font-size: 34px;
+  }
+
+  .post-title {
+    font-size: 30px;
+  }
 }

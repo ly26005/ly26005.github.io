@@ -59,7 +59,7 @@ params:
   env: production
   author: "ly26005"
   description: "Wings Blog — 记录通信、芯片、AI、历史、生活与文学的思考与笔记。"
-  defaultTheme: auto
+  defaultTheme: light
   disableThemeToggle: false
   ShowReadingTime: true
   ShowWordCount: true
@@ -86,6 +86,10 @@ params:
       url: "https://github.com/ly26005"
     - name: rss
       url: "/index.xml"
+
+  assets:
+    theme_color: "#FAF9F5"
+    msapplication_TileColor: "#FAF9F5"
 
   fuseOpts:
     isCaseSensitive: false
