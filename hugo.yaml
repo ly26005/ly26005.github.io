@@ -69,7 +69,7 @@ params:
   ShowToc: true
   TocOpen: false
   math: true
-  comments: true
+  comments: false
   giscus:
     repo: "ly26005/ly26005.github.io"
     repoId: "R_kgDOWWnErw"

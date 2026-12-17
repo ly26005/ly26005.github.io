@@ -104,9 +104,9 @@ $$
 
 - [x] 搭建 Hugo + PaperMod 与暖纸主题样式
 - [x] 配置 6 大分类筛选器、公式、Mermaid 与灯箱
-- [x] 接入 Giscus 评论区（文章最下方）
+- [x] 验证插图、视频、音频、表格与折叠面板渲染
 - [ ] 发布第一篇通信或芯片专题笔记
 
-欢迎来到 Wings Blog，欢迎在下方评论区留言测试，下一篇见。
+欢迎来到 Wings Blog，第一篇先写到这里，下一篇见。
 
 [^1]: Claude E. Shannon, *A Mathematical Theory of Communication*, Bell System Technical Journal, 1948.
