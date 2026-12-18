@@ -2375,14 +2375,14 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "Fast + High Precision\n5G NR / Wi-Fi / Ad-Hoc",
+      "originalText": "Fast + High Precision\n5G NR / Wi-Fi / Wideband",
       "roughness": 1,
       "roundness": null,
       "seed": 483044310,
       "strokeColor": "#2f9e44",
       "strokeStyle": "solid",
       "strokeWidth": 1,
-      "text": "Fast + High Precision\n5G NR / Wi-Fi / Ad-Hoc",
+      "text": "Fast + High Precision\n5G NR / Wi-Fi / Wideband",
       "textAlign": "center",
       "updated": 1797572407700,
       "version": 1,
@@ -2391,7 +2391,7 @@
     }
   ],
   "appState": {
-    "viewBackgroundColor": "#ffffff",
+    "viewBackgroundColor": "#FAF9F5",
     "gridSize": null
   }
 }
