@@ -61,7 +61,7 @@ params:
   description: "Wings Blog — 记录通信、芯片、AI、历史、生活与文学的思考与笔记。"
   defaultTheme: light
   disableThemeToggle: false
-  ShowReadingTime: true
+  ShowReadingTime: false
   ShowWordCount: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
