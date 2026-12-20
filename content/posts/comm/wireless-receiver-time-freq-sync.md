@@ -9,7 +9,7 @@ summary: "面向通信工程实践，系统梳理无线接收机定时同步（S
 
 ## 1. 时频同步解决什么问题
 
-时频同步解决的是“收发信机时频坐标系重新对齐”的问题。实际无线接收机面对的信号既不知道何时到达，也运行在彼此独立的本地晶振与运动多普勒之上，由此引出三类核心偏差：**符号定时偏移（STO, $\theta$）**、**载波频偏（CFO, $\varepsilon$）**与**采样钟频偏（SFO, $\delta$）**。
+时频同步解决的是“收发信机时频坐标系重新对齐”的问题。实际无线接收机面对的信号既不知道何时到达，也运行在彼此独立的本地晶振与运动多普勒之上，由此引出三类核心偏差：**符号定时偏移（STO, $\theta$）**、**载波频偏（CFO, $\varepsilon$）** 与 **采样钟频偏（SFO, $\delta$）**。
 
 {{< figure src="/images/sync/01_sync_impairments_and_effects.svg" align="center" caption="图 1：无线接收机三类时频偏差（STO / CFO / SFO）的物理成因与 OFDM 频域特征" >}}
 
@@ -18,7 +18,7 @@ summary: "面向通信工程实践，系统梳理无线接收机定时同步（S
 在 OFDM 接收机中，三类偏差经 FFT 后的频域特征截然不同：
 
 - **STO（$\theta$）**：当 FFT 窗口整体偏移在循环前缀（CP）保护区间内时，子载波正交性得以保留，频域仅引入随子载波索引 $k$ 线性变化的相移 $e^{-j2\pi k \theta / N}$，可直接被频域信道估计吸收；一旦超出无 ISI 区间，前/后符号能量漏入当前窗口，立刻引发严重的符号间干扰（ISI）与载波间干扰（ICI）。
-- **CFO（$\varepsilon = \Delta f / \Delta f_{\text{sub}}$）**：拆分为整数倍频偏（Integer CFO）与小数倍频偏（Fractional CFO, $|\varepsilon| < 0.5$）。整数频偏不会破坏正交性，但会导致子载波整体循环移位、导频与数据映射错位；小数频偏则同时带来所有子载波统一的**公共相位误差（CPE）**和破坏正交性的 **ICI 底噪**。依据经典的 Pollet 等人分析[^1]，小频偏下 ICI 干信比近似为 $\text{SIR}_{\text{ICI}} \approx \frac{3}{(\pi\varepsilon)^2}$，由此带来的有效信噪比恶化（dB）约为：
+- **CFO（$\varepsilon = \Delta f / \Delta f_{\text{sub}}$）**：拆分为整数倍频偏（Integer CFO）与小数倍频偏（Fractional CFO, $|\varepsilon| < 0.5$）。整数频偏不会破坏正交性，但会导致子载波整体循环移位、导频与数据映射错位；小数频偏则同时带来所有子载波统一的 **公共相位误差（CPE）** 和破坏正交性的 **ICI 底噪**。依据经典的 Pollet 等人分析[^1]，小频偏下 ICI 干信比近似为 $\text{SIR}_{\text{ICI}} \approx \frac{3}{(\pi\varepsilon)^2}$，由此带来的有效信噪比恶化（dB）约为：
 
 $$
 D_{\text{SNR}} \approx \frac{10}{\ln 10} \ln\!\left(1 + \frac{(\pi\varepsilon)^2}{3} \cdot \frac{E_s}{N_0}\right)
@@ -33,7 +33,7 @@ $$
 
 ## 2. 总体架构：开环粗捕与闭环精跟的分级接力
 
-没有任何单一算法能同时覆盖“±数百 kHz 大频偏盲搜、亚采样级首径定位、以及 4096-QAM 所需的 Hz 级稳态跟踪”。因此，现代无线接收机普遍采用**“开环粗捕 → FFT 后细对齐 → 闭环精跟踪”**的三级接力架构。
+没有任何单一算法能同时覆盖“±数百 kHz 大频偏盲搜、亚采样级首径定位、以及 4096-QAM 所需的 Hz 级稳态跟踪”。因此，现代无线接收机普遍采用“**开环粗捕 → FFT 后细对齐 → 闭环精跟踪**”的三级接力架构。
 
 {{< figure src="/images/sync/02_receiver_sync_pipeline.svg" align="center" caption="图 2：无线接收机端到端时频同步流水线（开环粗捕 + 闭环精跟）" >}}
 
@@ -65,7 +65,7 @@ $$
 
 ### 3.2 OFDM 窗口摆放与 NLOS 首径策略
 
-粗同步完成后，最容易踩的坑是**“直接把 FFT 窗口对齐到相关最强峰”**。在视距（LOS）信道下最强径通常就是首径，但到了非视距（NLOS）密集多径环境下，最先到达的直达径（First Path）往往被遮挡衰减，而稍晚到达的反射径功率反而最高。
+粗同步完成后，最容易踩的坑是“**直接把 FFT 窗口对齐到相关最强峰**”。在视距（LOS）信道下最强径通常就是首径，但到了非视距（NLOS）密集多径环境下，最先到达的直达径（First Path）往往被遮挡衰减，而稍晚到达的反射径功率反而最高。
 
 {{< figure src="/images/sync/03_timing_window_and_pdp.svg" align="center" caption="图 3：OFDM 无 ISI FFT 窗口摆放与 NLOS 多径 PDP 首径检测" >}}
 
