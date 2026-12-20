@@ -63,6 +63,7 @@ params:
   disableThemeToggle: false
   ShowReadingTime: false
   ShowWordCount: true
+  hideAuthor: true
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
   ShowCodeCopyButtons: true
