@@ -3,7 +3,7 @@ title: "无线 OFDM 系统信道估计原理与工程方案"
 date: 2026-12-20T22:55:00+08:00
 draft: false
 categories: ["通信"]
-tags: ["信道估计", "OFDM", "MIMO", "无线通信", "信号处理"]
+tags: ["信道估计", "OFDM", "MIMO", "接收机", "无线通信", "信号处理"]
 summary: "面向通信工程实践，系统梳理无线 OFDM 系统信道估计的二维采样原理、LS / DFT 时域降噪 / 2×1D 鲁棒维纳（LMMSE）算法权衡、MIMO 正交导频复用、基带落地实战坑及典型工程方案。"
 ---
 
@@ -68,7 +68,7 @@ DFT 时域降噪巧妙利用了 OFDM 的时频对偶性：把频域 $\hat{H}_{\t
 
 ### 3.3 2×1D 可分离鲁棒维纳（LMMSE）：基带黄金标准
 
-从贝叶斯最优意义出发，线性最小均方误差（LMMSE / 维纳滤波）估计形式为：
+从贝叶斯最优意义出发，线性最小均方误差（LMMSE / 维纳滤波）估计[^1]形式为：
 
 $$
 \hat{\mathbf{h}}_{\text{LMMSE}} = \mathbf{R}_{h,p}\left(\mathbf{R}_{p,p} + \sigma_n^2 \mathbf{I}\right)^{-1}\hat{\mathbf{h}}_{\text{LS}} = \mathbf{W}\,\hat{\mathbf{h}}_{\text{LS}}
@@ -77,7 +77,7 @@ $$
 它本质上是在“保留真实信道”和“压制噪声放大”之间做最优的偏差-方差折中：高 SNR 时自动退化为 LS，低 SNR 时主动向相关平滑方向收缩。
 
 但教材里的完整二维 LMMSE 在工程里几乎没人直接算，原因有两个：一是维度 $(N_f N_t)^3$ 的在线求逆根本跑不动；二是现网瞬时功率时延谱（PDP）获取难度高，协方差失配反而会导致性能劣化。商用芯片的做法通常是两步工程化简化：
-1. **二维可分离（2×1D）**：假设时域与频域相关近似可分离（$\mathbf{R}_{2D} \approx \mathbf{R}_f \otimes \mathbf{R}_t$），拆成先 1D 频域维纳、再 1D 时域维纳，计算量从矩阵求逆暴降为 $O(N_f + N_t)$ 次乘加。
+1. **二维可分离（2×1D）**：假设时域与频域相关近似可分离（$\mathbf{R}_{2D} \approx \mathbf{R}_f \otimes \mathbf{R}_t$），拆成先 1D 频域维纳、再 1D 时域维纳[^2]，计算量从矩阵求逆暴降为 $O(N_f + N_t)$ 次乘加。
 2. **鲁棒离线 LUT**：放弃追踪精确瞬时 PDP，改为基于**最坏情况假设**（如在 $[0, \tau_{\max}]$ 内均匀分布 PDP，对应频域 $\text{sinc}$ 相关函数；或在 $[-f_{d,\max}, f_{d,\max}]$ 内均匀多普勒，对应 Jakes 贝塞尔函数 $J_0(2\pi f_{d,\max}\Delta t)$）和几档典型 SNR 门限，**离线预计算好滤波权重矩阵 $\mathbf{W}_f, \mathbf{W}_t$ 固化成查表（LUT）**。运行时根据粗估的时延/多普勒档位和 SNR 选表做矩阵乘即可，对实际 PDP 形状极其鲁棒。
 
 ### 3.4 主流方案横向对比
@@ -97,7 +97,7 @@ $$
 
 {{< figure src="/images/chest/04_mimo_pilot_multiplexing.svg" align="center" caption="图 4：5G NR DMRS Type 1 / Type 2 资源映射与四类 MIMO 正交导频复用机制" >}}
 
-以 3GPP TS 38.211 定义的 **5G NR DMRS** 为例，同一 PRB（12 个子载波）内两类配置的权衡非常典型：
+以 3GPP TS 38.211[^3] 定义的 **5G NR DMRS** 为例，同一 PRB（12 个子载波）内两类配置的权衡非常典型：
 
 | 参数 | DMRS Type 1 | DMRS Type 2 |
 | :--- | :--- | :--- |
@@ -161,3 +161,7 @@ $$
 > 3. **核查 $\hat{\sigma}_n^2$ 偏差修正**：在 AWGN 高 SNR 下对比估计出的噪声功率与真值；若估计值系统性偏小，会直接导致高阶 QAM 软比特过度自信、译码误块率平台抬高。
 > 4. **窄带调度别硬扛 DFT**：小包/窄 PRB（如 4～12 RB）场景下，直接切回离线生成的局部 1D 维纳 LUT，往往既省算力又能多出 1～2 dB 灵敏度。
 > 5. **时频同步与信道估计联动回归**：改变 FFT 窗口 Back-off Margin 或 ±1 样点滑移策略后，必须同步复核 DFT 双边窗 `[L_pos, L_neg]` 边界及相位去旋转参数。
+
+[^1]: O. Edfors, M. Sandell, J.-J. van de Beek, S. K. Wilson, and P. O. Börjesson, *OFDM channel estimation by singular value decomposition*, IEEE Trans. Commun., vol. 46, no. 7, pp. 931–939, 1998.
+[^2]: P. Höher, S. Kaiser, and P. Robertson, *Two-dimensional pilot-symbol-aided channel estimation by Wiener filtering*, IEEE ICASSP, 1997.
+[^3]: 3GPP TS 38.211, *NR; Physical channels and modulation*.

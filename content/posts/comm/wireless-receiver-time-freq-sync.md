@@ -3,7 +3,7 @@ title: "无线接收机时频同步原理与工程方案"
 date: 2026-12-19T11:00:00+08:00
 draft: false
 categories: ["通信"]
-tags: ["时频同步", "无线通信", "接收机", "OFDM", "信号处理"]
+tags: ["时频同步", "OFDM", "接收机", "无线通信", "信号处理"]
 summary: "面向通信工程实践，系统梳理无线接收机定时同步（STO）、载波频偏（CFO）与采样钟频偏（SFO）的物理成因、分级捕获与闭环跟踪架构、多径首径策略、工程耦合问题及典型工程落地。"
 ---
 
@@ -135,7 +135,7 @@ $$
 {{< figure src="/images/sync/05_wifi_vs_5gnr_sync_flow.svg" align="center" caption="图 5：Wi-Fi 6/7、5G NR 与高动态/NTN 典型同步流程对比" >}}
 
 - **Wi-Fi 6/7（802.11ax/be）**：典型的短前导突发分组通信，一切必须在几微秒内完成。接收机在 **L-STF**（10×0.8 μs）内同步完成帧检测、AGC 锁定与粗频偏估计（±625 kHz @ 20 MHz）；在 **L-LTF**（2×3.2 μs）内完成精确定时与精细频偏估计（±156.25 kHz）；再结合 **HE/EHT-LTF**（Wi-Fi 7 支持最长 4x EHT-LTF）做 MIMO 信道估计与残余同步；数据段逐符号用导频子载波做 CPE 与 SFO 联合跟踪，保障 4096-QAM 解调。
-- **5G NR（Sub-6G & 毫米波）**：小区搜索围绕 4 符号的 **SSB**（3GPP TS 38.213 / 38.211）逐层展开：符号 0 的 **PSS**（127 点 m 序列，$N_{\text{ID}}^{(2)} \in \{0,1,2\}$）完成符号级粗定时与小数频偏估计；符号 2 的 **SSS**（127 点 Gold 序列，$N_{\text{ID}}^{(1)} \in \{0,\ldots,335\}$）完成帧级定时、整数频偏对齐与小区 ID（$N_{\text{ID}}^{\text{cell}} = 3N_{\text{ID}}^{(1)} + N_{\text{ID}}^{(2)}$）确认；随后利用 **PBCH DMRS** 做 CIR/PDP 首径细定时。进入连接态后，NR 取消了 LTE 的常开 CRS，改由按需配置的 **TRS**（连续 2 个时隙内共 4 个 CSI-RS 符号，每 4 个子载波 1 个 RE）承担时频跟踪，FR2 额外配合 **PT-RS** 抑制相位噪声；上行则由基站测到达时延并下发 **TA（Timing Advance）** 命令，确保多用户上行信号同时落入基站 CP 窗口。
+- **5G NR（Sub-6G & 毫米波）**：小区搜索围绕 4 符号的 **SSB**（3GPP TS 38.211 / TS 38.213[^3]）逐层展开：符号 0 的 **PSS**（127 点 m 序列，$N_{\text{ID}}^{(2)} \in \{0,1,2\}$）完成符号级粗定时与小数频偏估计；符号 2 的 **SSS**（127 点 Gold 序列，$N_{\text{ID}}^{(1)} \in \{0,\ldots,335\}$）完成帧级定时、整数频偏对齐与小区 ID（$N_{\text{ID}}^{\text{cell}} = 3N_{\text{ID}}^{(1)} + N_{\text{ID}}^{(2)}$）确认；随后利用 **PBCH DMRS** 做 CIR/PDP 首径细定时。进入连接态后，NR 取消了 LTE 的常开 CRS，改由按需配置的 **TRS**（连续 2 个时隙内共 4 个 CSI-RS 符号，每 4 个子载波 1 个 RE）承担时频跟踪，FR2 额外配合 **PT-RS** 抑制相位噪声；上行则由基站测到达时延并下发 **TA（Timing Advance）** 命令，确保多用户上行信号同时落入基站 CP 窗口。
 - **高动态场景（高铁 & LEO 卫星 NTN）**：在 350 km/h 高铁（3.5 GHz 下多普勒约 ±1.13 kHz）及 3GPP Rel-17/18 **LEO NTN**（Sub-6G 多普勒可达 ±48～±200 kHz 且变化率极高）场景下，常规窄范围前导和一阶环路会直接失锁。典型方案是“**星历/GNSS 开环预补偿 → 宽频偏网格捕获 → 二/三阶锁频环（FLL）（消除频偏斜坡稳态误差）+ 密集 SSB/TRS 与动态 TA 更新**”。
 
 > [!TIP] 时频同步工程联调 5 条速查原则
@@ -147,3 +147,4 @@ $$
 
 [^1]: T. Pollet, M. Van Bladel, and M. Moeneclaey, *BER sensitivity of OFDM systems to carrier frequency offset and Wiener phase noise*, IEEE Trans. Commun., 1995.
 [^2]: T. M. Schmidl and D. C. Cox, *Robust frequency and timing synchronization for OFDM*, IEEE Trans. Commun., 1997.
+[^3]: 3GPP TS 38.211, *NR; Physical channels and modulation*; 3GPP TS 38.213, *NR; Physical layer procedures for control*.
